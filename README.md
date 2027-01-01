@@ -2,13 +2,20 @@
 
 For a finite graph $H$, let $b(H)$ be the minimum number of edges whose deletion makes $H$ bipartite. Write $h_G(n)$ for the maximum of $b(H)$ over all $n$-vertex subgraphs $H$ of $G$.
 
-**Theorem** ([`Erdos111.exact_budget`](Erdos111/Characterization.lean#L102-L113)). Let $f:\mathbb N\to\mathbb N$. There is a graph $G$ of uncountable chromatic number with $h_G(n)\le f(n)$ for every $n$ if and only if $f(n)/n\to\infty$. We can take $\chi(G)=\aleph_1$.
+**Deletion budgets** ([`Erdos111.exact_budget`](Erdos111/Characterization.lean#L102-L113)). Let $f:\mathbb N\to\mathbb N$. There is a graph $G$ of uncountable chromatic number with $h_G(n)\le f(n)$ for every $n$ if and only if $f(n)/n\to\infty$. We can take $\chi(G)=\aleph_1$.
 
 For example, $f(n)=n\lceil\log_2\log_2(n+4)\rceil$ works. If we lower $f(n)$ to $n$ just at powers of two, the ratio returns to $1$ infinitely often. No graph of uncountable chromatic number can meet that bound.
 
 [Mathematical proof](PROOF.md) · [Lean statements and axiom checks](Check.lean) · [Build instructions](#reproduction) · [Third-party code](THIRD_PARTY.md)
 
-**[Supplement](SUPPLEMENT.md).** We characterize the functions that occur as $h_G$ itself. We also answer Erdős's [four-color question](SUPPLEMENT.md#four-colors) from 1985. These proofs postdate the submitted budget theorem.
+**Exact profiles** ([theorem and proof](SUPPLEMENT.md#exact-profiles) · [Lean](Erdos111/Exact.lean#L120-L139)). Which functions occur as $h_G$ itself? For equality at every order we need two conditions, and together they suffice.
+
+1. For each $N$, some finite graph $H$ with $N\le |V(H)|\le N(N+1)/2$ satisfies $h_H(r)=f(r)$ for all $0\le r\le N$.
+2. The smallest increase over $n$ steps, $d(n)=\min_{m\ge0}(f(m+n)-f(m))$, satisfies $d(n)/n\to\infty$.
+
+The difference matters even when $f$ is the profile of a countable graph. Our [example](SUPPLEMENT.md?plain=1#L38-L54) has $f(n)/n\to\infty$ and arbitrarily long constant intervals. It works as a budget, but no graph of uncountable chromatic number has that exact profile.
+
+The [supplement](SUPPLEMENT.md#four-colors) also answers Erdős's 1985 question about four-chromatic subgraphs.
 
 ## What the Lean proof adds to Plasma AI's result
 
@@ -77,7 +84,12 @@ On Linux with Bubblewrap, run `lake check --from-export full.ndjson --paranoid`.
 
 ## Scope and attribution
 
-Fabnil directed the project. OpenAI Codex agents wrote the code and exposition, including the upper construction, the comparison proofs, the criterion and the port of [Plasma AI's lower bound](THIRD_PARTY.md). The [submission](https://github.com/TheJustinSunPrize/awards/pull/6056) seeks Lean credit for the general construction and the full criterion. We claim no priority for the five individual Formal Conjectures statements.
+Fabnil directed the research. OpenAI Codex agents developed the exact profile argument, wrote the exposition and Lean code, and ported [Plasma AI's lower bound](THIRD_PARTY.md). [PR 6056](https://github.com/TheJustinSunPrize/awards/pull/6056) asks the prize committee to assess two contributions separately.
+
+* **Mathematics.** The [exact profile theorem](https://github.com/Fabnil/erdos-111-bipartization/blob/17838404ad44b3d50f09838ac77036dca7426eb2/SUPPLEMENT.md#exact-profiles) answers the question about the behavior of $h_G$ in [Erdős Problem 111](https://www.erdosproblems.com/111). [Plasma AI](https://github.com/plasma-ai/erdos-111/blob/830596615137e4e33c1d0ff592e97d1ec65730ef/README.md#L42) proved divergence, and their separate note describes how slowly it can occur. We determine exactly which functions arise as $h_G$. We found no such classification in the sources below.
+* **Lean.** The [original submission](https://github.com/Fabnil/erdos-111-bipartization/tree/f7a60ff494d0d333a27e399fd7922d8c1c6f2598) formalizes the arbitrary-growth construction, compares the two subgraph conventions and proves the budget criterion. The exact profile theorem came later on 1 January 2027. We claim no priority for the five individual Formal Conjectures statements.
+
+### Earlier work
 
 * The construction uses [Chris Lambie-Hanson's Claim 4.1](https://arxiv.org/pdf/1902.08177#page=7). [Plasma AI, Proposition B](https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/leads/linear_bipartization_countable_coloring/_index.md#L364-L426) and the [November 2026 account](https://github.com/1337isnot1337/solved-conjectures/blob/87d56457b1fc9538d931961c241fb0ba936aac2b/research/erdos-almost-bipartite-graphs/PRIOR-RESOLUTION.md) explain the edge-deletion argument.
 * [Tanner Clary](https://github.com/tanclary/erdos-111-palomar) and [C. J. Clingerman](https://github.com/chris01-dev/erdos-111-conjecture) formalized exponent-dependent bounds. [Louis (Prove2Me)](https://github.com/prove2me/formalpedia/blob/9486ba4ce0ddd840ee9b40d13080bb2d2ff1913e/envs/0df444a/Solutions/hex_fe/hex_c2/Sol_Prove2MeCardinalBipartization_small_finite_bipartization.lean#L762-L801) proves a power bound with arbitrarily large chromatic number. [Lean4Human PR 3](https://github.com/lean4human/L4H-20261215-202734-94D0-ErdosNearLinearBipartizationEdgeDeletion/pull/3) contains an earlier strict bound. [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/7e7ea91992f5ec53f76370b4aaa5e8f0a10501bb/proofs/Erdos111.erdos_111.lean#L3237-L3245) covers divergence for induced subgraphs.
