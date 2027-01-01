@@ -60,13 +60,13 @@ which proves the required simultaneous asymptotic bounds.
 
 Finally, the worst case among finite subgraphs on a fixed nonempty vertex set is the induced graph. Restrict any bipartite spanning subgraph to see monotonicity, and identify deleted edges on the subtype with their images in the ambient vertex type. In Lean the induced definition uses `Set.ncard`, which is zero for infinite sets. This is why the equality theorem assumes positive order. The arbitrary-subgraph definition requires finiteness explicitly and works at zero as well.
 
-See [Comparison.lean](Erdos111/Comparison.lean), [Asymptotics.lean](Erdos111/Asymptotics.lean), [Erdos111.lean](Erdos111/Upper.lean) and [Solution.lean](Solution.lean).
+See [Comparison.lean](Erdos111/Comparison.lean), [Asymptotics.lean](Erdos111/Asymptotics.lean), [Upper.lean](Erdos111/Upper.lean) and [Solution.lean](Solution.lean).
 
 ## 5. Which budgets are possible?
 
 Fix $f:\mathbb N\to\mathbb N$. A graph of uncountable chromatic number with $h_G(n)\le f(n)$ for every $n$ exists **if and only if** $f(n)/n\to\infty$.
 
-**Necessity.** We use the [theorem of Plasma AI, `1–6](https://github.com/plasma-ai/erdos-111/blob/830596615137e4e33c1d0ff592e97d1ec65730ef/blueprint/proof.md). It gives $h_G(n)/n\to\infty$ whenever $G$ has no proper coloring by natural numbers. The main ingredient is that a fixed linear deletion bound implies countable colorability. For each $K>0$, deleting countably many vertices preserves uncountable chromatic number. Thus one can keep finding pairwise disjoint finite witnesses costing more than $2K$ times their order through all countable stages. Infinitely many have the same order $v>0$. Packing $\lfloor n/v\rfloor$ such witnesses and adding isolated vertices to the subgraph gives cost greater than $Kn$ for $n\ge 2v$. The assumed budget dominates this cost. The full lower-bound proof is included in [Plasma](Erdos111/Plasma/FinalAssembly.lean).
+**Necessity.** We use the [theorem of Plasma AI, sections 1–6](https://github.com/plasma-ai/erdos-111/blob/830596615137e4e33c1d0ff592e97d1ec65730ef/blueprint/proof.md). It gives $h_G(n)/n\to\infty$ whenever $G$ has no proper coloring by natural numbers. The main ingredient is that a fixed linear deletion bound implies countable colorability. For each $K>0$, deleting countably many vertices preserves uncountable chromatic number. Thus one can keep finding pairwise disjoint finite witnesses costing more than $2K$ times their order through all countable stages. Infinitely many have the same order $v>0$. Packing $\lfloor n/v\rfloor$ such witnesses and adding isolated vertices to the subgraph gives cost greater than $Kn$ for $n\ge 2v$. The assumed budget dominates this cost. The full lower-bound proof is included in [Plasma](Erdos111/Plasma/FinalAssembly.lean).
 
 **Sufficiency.** For $n>0$ put $g(n)=\lfloor f(n)/n\rfloor$, and put $g(0)=0$. Then $g(n)\to\infty$. Apply §4 once. For every positive $n$ the resulting graph satisfies
 $$h_G(n)\le(n-1)g(n)\le n g(n)\le f(n).$$
